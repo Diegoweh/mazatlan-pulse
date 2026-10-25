@@ -4,6 +4,8 @@ import Image from "next/image";
 import { partners, type Partner } from "@/content/partners";
 import { todayInMazatlan } from "@/lib/time";
 
+import { PartnerCarousel } from "./PartnerCarousel";
+
 /**
  * Paid placements. Cached for hours, not built once, so a partner whose
  * `paidUntil` has passed drops off without a redeploy.
@@ -29,24 +31,28 @@ export async function PartnersSection() {
         <p className="text-xs text-muted">Partners pay to be featured here.</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <PartnerCarousel label="Local partners">
         {live.map((partner) => (
           <PartnerCard key={partner.slug} partner={partner} />
         ))}
-      </div>
+      </PartnerCarousel>
     </section>
   );
 }
 
 function PartnerCard({ partner }: { partner: Partner }) {
   return (
-    <article id={partner.slug} className="card flex min-w-0 flex-col overflow-hidden">
+    <article
+      id={partner.slug}
+      // Phones: 85% so the next card peeks past the edge. sm+: two per view.
+      className="card flex w-[85%] shrink-0 snap-start flex-col overflow-hidden sm:w-[calc((100%-1.25rem)/2)]"
+    >
       <div className="relative aspect-[16/10] bg-teal-wash">
         <Image
           src={partner.image.src}
           alt={partner.image.alt}
           fill
-          sizes="(min-width: 640px) 480px, 100vw"
+          sizes="(min-width: 640px) 480px, 85vw"
           className="object-cover"
         />
         {partner.logo ? (
