@@ -3,9 +3,10 @@ import { cacheLife } from "next/cache";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { STADIUM } from "@/content/baseball";
 import { homeGameSchema } from "@/lib/schema-org";
+import { todayInMazatlan } from "@/lib/time";
 import { cn } from "@/lib/utils";
 
-import { datedSchedule, formatRange, monthKey, todayInMazatlan } from "./schedule";
+import { datedSchedule, formatRange, monthKey } from "./schedule";
 
 /**
  * Season schedule, grouped by month. Cached for hours rather than built once:

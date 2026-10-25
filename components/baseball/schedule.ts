@@ -1,16 +1,6 @@
 import { schedule, type Series } from "@/content/baseball";
-import { siteConfig } from "@/lib/site";
-
 export interface DatedSeries extends Series {
   past: boolean;
-}
-
-/**
- * Today's calendar date in Mazatlán, YYYY-MM-DD. Callers must sit inside a
- * `use cache` scope: Cache Components rejects an unguarded current time.
- */
-export function todayInMazatlan(): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: siteConfig.timeZone }).format(new Date());
 }
 
 export function datedSchedule(today: string): DatedSeries[] {

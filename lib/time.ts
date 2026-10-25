@@ -93,3 +93,11 @@ export function describeLocal(localValue: string): string | null {
     minute: "2-digit",
   }).format(new Date(iso));
 }
+
+/**
+ * Today's calendar date in Mazatlán, YYYY-MM-DD. Callers must sit inside a
+ * `use cache` scope: Cache Components rejects an unguarded current time.
+ */
+export function todayInMazatlan(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: siteConfig.timeZone }).format(new Date());
+}

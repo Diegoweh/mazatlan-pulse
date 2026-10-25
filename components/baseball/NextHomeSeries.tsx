@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { STADIUM } from "@/content/baseball";
+import { todayInMazatlan } from "@/lib/time";
 
-import { datedSchedule, formatRange, todayInMazatlan } from "./schedule";
+import { datedSchedule, formatRange } from "./schedule";
 
 /**
  * Small teaser for pages outside /baseball. Renders nothing once the listed

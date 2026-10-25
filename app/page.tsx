@@ -3,6 +3,7 @@ import Link from "next/link";
 import { NextHomeSeries } from "@/components/baseball/NextHomeSeries";
 import { EventCard } from "@/components/events/EventCard";
 import { CityAreas } from "@/components/home/CityAreas";
+import { PartnersSection } from "@/components/home/PartnersSection";
 import { WideDuo } from "@/components/home/WideDuo";
 import { PageHero } from "@/components/ui/PageHero";
 import { TourAffiliateWidget } from "@/components/tours/TourAffiliateWidget";
@@ -100,6 +101,8 @@ export default async function HomePage() {
       </section>
 
         <NextHomeSeries />
+
+        <PartnersSection />
 
         <TourAffiliateWidget deals={deals} placement="grid" heading="Popular tours & transfers" />
       </div>
