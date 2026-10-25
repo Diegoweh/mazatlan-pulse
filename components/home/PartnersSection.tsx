@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import { partners, type Partner } from "@/content/partners";
 import { todayInMazatlan } from "@/lib/time";
+import { cn } from "@/lib/utils";
 
 import { PartnerCarousel } from "./PartnerCarousel";
 
@@ -14,8 +15,7 @@ export async function PartnersSection() {
   "use cache";
   cacheLife("hours");
 
-  const today = todayInMazatlan();
-  const live = partners.filter((partner) => !partner.paidUntil || partner.paidUntil >= today);
+  const live = livePartners(todayInMazatlan());
   if (live.length === 0) return null;
 
   return (
@@ -33,19 +33,50 @@ export async function PartnersSection() {
 
       <PartnerCarousel label="Local partners">
         {live.map((partner) => (
-          <PartnerCard key={partner.slug} partner={partner} />
+          <PartnerCard
+            key={partner.slug}
+            partner={partner}
+            // Phones: 85% so the next card peeks past the edge. sm+: two per view.
+            className="w-[85%] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)]"
+          />
         ))}
       </PartnerCarousel>
     </section>
   );
 }
 
-function PartnerCard({ partner }: { partner: Partner }) {
+/**
+ * One partner, outside the home carousel: placed where the partner's service
+ * answers a question the page raises (e.g. "how do I get to the stadium?").
+ * Same paidUntil rule, same disclosure.
+ */
+export async function PartnerSpotlight({ slug, intro }: { slug: string; intro: string }) {
+  "use cache";
+  cacheLife("hours");
+
+  const partner = livePartners(todayInMazatlan()).find((item) => item.slug === slug);
+  if (!partner) return null;
+
+  return (
+    <aside aria-label={`Partner: ${partner.name}`} className="max-w-xl space-y-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <p className="text-sm leading-relaxed text-ink/80">{intro}</p>
+        <p className="text-xs text-muted">Paid partner</p>
+      </div>
+      <PartnerCard partner={partner} />
+    </aside>
+  );
+}
+
+function livePartners(today: string): Partner[] {
+  return partners.filter((partner) => !partner.paidUntil || partner.paidUntil >= today);
+}
+
+function PartnerCard({ partner, className }: { partner: Partner; className?: string }) {
   return (
     <article
       id={partner.slug}
-      // Phones: 85% so the next card peeks past the edge. sm+: two per view.
-      className="card flex w-[85%] shrink-0 snap-start flex-col overflow-hidden sm:w-[calc((100%-1.25rem)/2)]"
+      className={cn("card flex min-w-0 flex-col overflow-hidden", className)}
     >
       <div className="relative aspect-[16/10] bg-teal-wash">
         <Image

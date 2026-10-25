@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { BaseballSchedule } from "@/components/baseball/BaseballSchedule";
+import { PartnerSpotlight } from "@/components/home/PartnersSection";
 import { Figure } from "@/components/ui/Figure";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PlaceMap } from "@/components/ui/PlaceMap";
@@ -113,6 +114,12 @@ export default function BaseballPage() {
             </dl>
           ) : null}
           {section.place ? <PlaceMap {...section.place} /> : null}
+          {section.id === "getting-there" ? (
+            <PartnerSpotlight
+              slug="rafael-serrano-auriga"
+              intro="Rather not sort out a ride? Rafael Serrano runs pulmonía and auriga tours around the city. Call him to ask about getting to the game."
+            />
+          ) : null}
         </section>
       ))}
     </div>
