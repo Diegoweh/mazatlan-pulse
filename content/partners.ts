@@ -53,15 +53,16 @@ export const partners: Partner[] = [
     name: "Rafael Serrano · Auriga & Pulmonía Tours",
     category: "Guided city tours",
     description:
-      "A guided tour of the city from the back of an auriga, the little red truck — not just a ride from A to B. Golden Zone, the Malecón, Centro, the cathedral, Olas Altas and the viewpoints, with stops for photos and your own music on the way.",
+      "One fixed price and no clock running: a guided city tour by pulmonía or auriga, the little red truck, with a food stop and a tequila tasting. Golden Zone, the Malecón, Centro, the cathedral, Olas Altas and the viewpoints, at your own pace.",
     image: {
       src: "/images/partners/rafael-serrano/rafael-serrano-banner.webp",
       alt: "White pulmonías driving along the cobbled seafront at Olas Altas, palm trees and the deer statue behind them.",
     },
     details: [
-      { label: "Group size", value: "5 to 8 people" },
-      { label: "By the hour", value: "$700 MXN / hour" },
-      { label: "Full day", value: "$3,500 MXN (9 am – 10 pm)" },
+      { label: "Pulmonía · 1–4 people", value: "$130 USD per vehicle" },
+      { label: "Auriga · 5–8 people", value: "$180 USD per vehicle" },
+      { label: "Both include", value: "City tour, food stop, tequila tasting" },
+      { label: "On board", value: "Cooler with beer, soda and water, no extra cost" },
     ],
     links: [{ label: "Book: 669 267 5754", href: "tel:+526692675754", kind: "phone" }],
   },
