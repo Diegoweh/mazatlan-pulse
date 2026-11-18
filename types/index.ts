@@ -8,6 +8,7 @@ export type {
   EventCategory,
   EventRow,
   Json,
+  MagnetRow,
   PublicEvent,
   RoutePath,
   SourceRow,

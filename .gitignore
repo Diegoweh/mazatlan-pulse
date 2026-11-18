@@ -47,3 +47,7 @@ next-env.d.ts
 # Masters de video/foto. Pesan decenas de MB: fuera del repo y fuera del deploy.
 # Respaldalos aparte, git no los va a guardar.
 /media-src/
+
+# Imanes listos para imprenta. Cada archivo lleva un codigo de acceso unico:
+# no se suben al repo ni se publican.
+/print/

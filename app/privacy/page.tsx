@@ -18,7 +18,7 @@ export const metadata: Metadata = {
  * response headers — not a template. If you add analytics, a newsletter, a
  * contact form or ads, this page has to change in the same commit.
  */
-const EFFECTIVE = "October 16, 2026";
+const EFFECTIVE = "November 16, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -82,6 +82,26 @@ export default function PrivacyPage() {
               Bus route pages and the baseball page show an interactive map. The map tiles are loaded by your browser
               directly from OpenFreeMap, which receives standard request information when it sends
               them. Fonts are hosted on this site, so loading a page does not contact Google.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2>Magnet postcards</h2>
+            <p>
+              If you scan the code on one of our souvenir magnets, you can turn your own photos
+              into a postcard. The postcard is assembled in your browser, on your device: your
+              full-size photos are never uploaded.
+            </p>
+            <p>
+              If you ask for a suggested caption, small previews of the photos you chose are sent
+              through our server to Anthropic, the AI provider that writes the caption. We do not
+              store those previews, the caption or the finished postcard. Don&apos;t use the
+              caption feature for photos you wouldn&apos;t want processed that way; you can always
+              type your own caption instead.
+            </p>
+            <p>
+              The only thing we record is how many times each magnet code has been scanned and how
+              many captions it has requested. Those counters are tied to the magnet, not to you.
             </p>
           </section>
 

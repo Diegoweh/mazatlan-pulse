@@ -125,6 +125,18 @@ export type AffiliateDealRow = {
   updated_at: string;
 }
 
+export type MagnetRow = {
+  code: string;
+  design: string;
+  batch: string;
+  is_active: boolean;
+  scan_count: number;
+  generation_count: number;
+  first_scanned_at: string | null;
+  last_scanned_at: string | null;
+  created_at: string;
+}
+
 type Table<Row, Insert = Partial<Row>, Update = Partial<Row>> = {
   Row: Row;
   Insert: Insert;
@@ -139,6 +151,7 @@ export interface Database {
       events: Table<EventRow>;
       bus_routes: Table<BusRouteRow>;
       affiliate_deals: Table<AffiliateDealRow>;
+      magnets: Table<MagnetRow>;
     };
     // NOTE: must be an empty mapped type, not Record<string, never>. PostgREST
     // intersects Tables & Views, and an index signature would collapse every
@@ -152,6 +165,14 @@ export interface Database {
       publish_event: {
         Args: { event_id: string; reviewer: string };
         Returns: EventRow;
+      };
+      record_magnet_scan: {
+        Args: { magnet_code: string };
+        Returns: string | null;
+      };
+      claim_magnet_generation: {
+        Args: { magnet_code: string; max_generations: number };
+        Returns: boolean;
       };
     };
     Enums: {
