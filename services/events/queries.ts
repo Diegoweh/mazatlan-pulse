@@ -30,11 +30,14 @@ export async function getUpcomingEvents(options?: {
   const supabase = getPublicSupabase();
   if (!supabase) return [];
 
+  // Upcoming, or already started but still running (multi-week exhibitions,
+  // a marathon weekend that began this morning).
+  const now = new Date().toISOString();
   let query = supabase
     .from("events")
     .select(PUBLIC_COLUMNS)
     .eq("status", "published")
-    .gte("starts_at", new Date().toISOString())
+    .or(`starts_at.gte.${now},ends_at.gte.${now}`)
     .order("starts_at", { ascending: true })
     .limit(options?.limit ?? 50);
 

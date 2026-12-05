@@ -8,7 +8,7 @@ import { TourAffiliateWidget } from "@/components/tours/TourAffiliateWidget";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { breadcrumbSchema, eventSchema } from "@/lib/schema-org";
 import { siteConfig } from "@/lib/site";
-import { formatEventDate, truncateForMeta } from "@/lib/utils";
+import { formatEventWhen, truncateForMeta } from "@/lib/utils";
 import { getAffiliateDeals } from "@/services/affiliates/queries";
 import { getEventBySlug } from "@/services/events/queries";
 
@@ -67,7 +67,7 @@ async function EventDetail({ params }: Props) {
         <p className="eyebrow">Event</p>
         <h1 className="font-display text-4xl leading-tight text-navy sm:text-5xl">{event.title}</h1>
         <p className="text-lg text-muted">
-          <time dateTime={event.starts_at}>{formatEventDate(event.starts_at)}</time>
+          <time dateTime={event.starts_at}>{formatEventWhen(event.starts_at, event.ends_at)}</time>
           {event.venue_name ? ` · ${event.venue_name}` : null}
         </p>
         {event.price_info ? (
@@ -78,13 +78,23 @@ async function EventDetail({ params }: Props) {
       </header>
 
       {event.image_url ? (
-        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[14px] bg-teal-wash">
+        // Listings come with portrait posters full of text: show the whole poster,
+        // with a blurred copy of itself filling the frame behind it.
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[14px] bg-teal-wash sm:aspect-[16/10]">
           <Image
             src={event.image_url}
             alt=""
             fill
             sizes="(min-width: 1024px) 800px, 100vw"
-            className="object-cover"
+            className="scale-110 object-cover opacity-60 blur-2xl"
+            aria-hidden
+          />
+          <Image
+            src={event.image_url}
+            alt={`Poster for ${event.title}`}
+            fill
+            sizes="(min-width: 1024px) 800px, 100vw"
+            className="object-contain"
             priority
           />
         </div>

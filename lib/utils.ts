@@ -30,6 +30,45 @@ export function formatEventDate(iso: string): string {
   return dateFormatter.format(new Date(iso));
 }
 
+const dayFormatter = new Intl.DateTimeFormat("en-US", {
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+  timeZone: siteConfig.timeZone,
+});
+
+const timeFormatter = new Intl.DateTimeFormat("en-US", {
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: siteConfig.timeZone,
+});
+
+const localDayKey = new Intl.DateTimeFormat("en-CA", { timeZone: siteConfig.timeZone });
+
+/** Events with no listed time are stored at local midnight: show them date-only. */
+function isLocalMidnight(date: Date): boolean {
+  return timeFormatter.format(date) === "12:00 AM";
+}
+
+/**
+ * Human date line for an event, in Mazatlán time:
+ *   "Sat, Dec 5, 8:00 PM"                single start
+ *   "Fri, Dec 4, 4:00 PM – 8:00 PM"      same-day range
+ *   "Fri, Dec 4 – Sun, Dec 6"            multi-day (marathon, exhibition)
+ */
+export function formatEventWhen(startsAt: string, endsAt?: string | null): string {
+  const start = new Date(startsAt);
+  const allDay = isLocalMidnight(start);
+  const startLabel = allDay ? dayFormatter.format(start) : dateFormatter.format(start);
+  if (!endsAt) return startLabel;
+
+  const end = new Date(endsAt);
+  if (localDayKey.format(start) === localDayKey.format(end)) {
+    return allDay ? startLabel : `${startLabel} – ${timeFormatter.format(end)}`;
+  }
+  return `${dayFormatter.format(start)} – ${dayFormatter.format(end)}`;
+}
+
 export function formatMxn(amount: number | null): string | null {
   if (amount === null) return null;
   return new Intl.NumberFormat("en-US", {

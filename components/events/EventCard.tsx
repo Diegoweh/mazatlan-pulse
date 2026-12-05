@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { cn, formatEventDate } from "@/lib/utils";
+import { cn, formatEventWhen } from "@/lib/utils";
 import type { PublicEvent } from "@/types";
 
 const CATEGORY_LABELS: Record<PublicEvent["category"], string> = {
@@ -29,12 +29,22 @@ export function EventCard({
     <article className={cn("card card-interactive group relative flex flex-col overflow-hidden", className)}>
       {event.image_url ? (
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-teal-wash">
+          {/* Posters are mostly portrait and text-heavy: contain the poster over a
+              blurred copy of itself instead of cropping the headline off. */}
           <Image
             src={event.image_url}
             alt=""
             fill
             sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            className="scale-110 object-cover opacity-60 blur-xl"
+            aria-hidden
+          />
+          <Image
+            src={event.image_url}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
+            className="object-contain transition-transform duration-500 group-hover:scale-[1.03]"
             priority={priority}
           />
         </div>
@@ -50,7 +60,7 @@ export function EventCard({
         </h3>
 
         <p className="text-sm text-muted">
-          <time dateTime={event.starts_at}>{formatEventDate(event.starts_at)}</time>
+          <time dateTime={event.starts_at}>{formatEventWhen(event.starts_at, event.ends_at)}</time>
           {event.venue_name ? ` · ${event.venue_name}` : null}
         </p>
 
